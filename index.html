@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>我的第一个交互网页</title>
+    <style>
+        body {
+            background-color: #f5f5f5;
+            font-family: "微软雅黑", sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto; /* 内容居中 */
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer; /* 鼠标悬浮变手型 */
+            margin: 10px 0;
+        }
+        button:hover {
+            background-color: #2980b9; /* 按钮hover变深 */
+        }
+        .calc {
+            margin: 20px 0;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        input {
+            padding: 8px;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hello，交互网页！</h1>
+        <p>点击下方按钮试试动态效果～</p>
+
+        <!-- 按钮：绑定点击事件（onclick） -->
+        <button onclick="showTips()">点击我弹出提示</button>
+
+        <!-- 计算模块 -->
+        <div class="calc">
+            <h3>两数之和计算器</h3>
+            <input type="number" id="num1" placeholder="输入第一个数">
+            <input type="number" id="num2" placeholder="输入第二个数">
+            <button onclick="calculateSum()">计算求和</button>
+            <p>结果：<span id="result"></span></p> <!-- 显示计算结果 -->
+        </div>
+    </div>
+
+    <!-- JavaScript代码：写在body末尾，确保先加载HTML再执行JS -->
+    <script>
+        // 函数1：弹出提示框
+        function showTips() {
+            alert("你好！这是JavaScript实现的交互效果～"); // 弹出提示
+        }
+
+        // 函数2：计算两数之和
+        function calculateSum() {
+            // 获取输入框的值（转成数字类型）
+            let num1 = Number(document.getElementById("num1").value);
+            let num2 = Number(document.getElementById("num2").value);
+            
+            // 计算总和
+            let sum = num1 + num2;
+            
+            // 将结果显示到页面上（找到id为result的元素，修改其内容）
+            document.getElementById("result").innerText = sum;
+        }
+    </script>
+</body>
+</html>
